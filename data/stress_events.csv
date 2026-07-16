@@ -1,0 +1,10 @@
+event,metric,value,unit,note
+SVB_2023-03,usdc_depeg_dex_vwap,10.4,percent,DEX volume-weighted average
+SVB_2023-03,usdc_depeg_cex_spot,13,percent,centralized-exchange intraday spot
+SVB_2023-03,usdc_reserve_at_svb,3.3,usd_billion,approximately 8 percent of total reserves
+SVB_2023-03,usdc_reserve_share,8,percent,share of total USDC reserves at SVB
+SVB_2023-03,usdc_trough_price,0.87,usd,CEX intraday trough
+SVB_2023-03,dai_trough_price,0.89,usd,downstream via the PSM USDC holding
+SVB_2023-03,psm_usdc_pre_event,2.1,usd_billion,PSM USDC balance pre-event
+SVB_2023-03,psm_usdc_in_crisis,4.1,usd_billion,PSM USDC balance during the crisis
+Circle_pool_2025-03-27,buidl_pool_limited_availability,23,hours,Ondo activated backup liquidity facilities

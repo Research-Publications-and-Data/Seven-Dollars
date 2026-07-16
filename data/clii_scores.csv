@@ -1,0 +1,6 @@
+operator,product,clii,clii_tier,licensing_model,attestation,cumulative_fees_usd_jan2023_mar2026
+Circle,USDC,0.92,1,US state MTLs (50 states + DC),Monthly (Deloitte),5.05e9
+Paxos,USDG,0.83,1,MAS + MiCA + OCC (affiliate),Monthly (KPMG),
+Ondo,OUSG,0.61,2,Delaware LP + Oasis Pro (TA/ATS/BD),Daily NAV; no independent fund attestation,
+Tether,USDT,0.52,2,BVI + El Salvador,"Quarterly (BDO, limited assurance)",13.59e9
+MakerDAO/Sky,DAI,0.15,3,No license; protocol governance,None (on-chain data only),

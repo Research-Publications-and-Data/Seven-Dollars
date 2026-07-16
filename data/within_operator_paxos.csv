@@ -1,0 +1,6 @@
+product,field,value,unit,note
+BUSD,status,wind-down,,NYDFS mint-cease order, February 2023
+PYUSD,launch_supply,78,usd_million,launched August 2023
+PYUSD,supply_2026-03,3.9,usd_billion,approximately 31 months after launch
+PYUSD,collateral_eligibility,0.753,composite,Tier A
+USDG,collateral_eligibility,0.495,composite,Tier C

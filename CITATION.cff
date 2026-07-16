@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+title: "Seven Dollars: A Comparative Framework for Major Dollar-Denominated Digital Products"
+message: "If you use this code or data, please cite as follows."
+type: article
+authors:
+  - family-names: "Zukowski"
+    given-names: "Zach"
+    orcid: "https://orcid.org/0009-0006-3642-2450"
+    email: "zach@tokenization.systems"
+    affiliation: "Tokenization Systems"
+abstract: >-
+  Seven dollar-denominated digital products (USDC, USDT, USDG, PYUSD, DAI,
+  USDe, OUSG) share a denomination and a target price and little else that
+  bears on institutional diligence. A four-dimension taxonomy (legal claim
+  type, system of record architecture, insolvency regime, and collateral
+  operability profile) classifies the products and predicts which categories
+  of the Minimum Viable Equivalence Pack (MVEP) diligence framework bind for
+  each type. The Control Layer Intensity Index (CLII) is extended to five
+  operators, contagion dependencies are mapped across the product set, each
+  product is stress-tested against the Silicon Valley Bank scenario applied
+  to current structures, and an eight-metric collateral eligibility framework
+  is constructed. Operator regulation intensity and product equivalence are
+  separate dimensions requiring separate measurement: Circle scored highest
+  on the CLII (0.92) yet experienced a 10 to 13 percent depeg during SVB,
+  while Tether scored lower (0.52) and held its peg. Contagion flows from
+  simple, liquid payment stablecoins to the complex products that hold them,
+  the reverse of the direction usually assumed in traditional finance, on
+  evidence from two production events (SVB, March 2023; the Circle pool
+  incident, March 2025). This package encodes the published composites,
+  weights, and tier cutoffs as data, ships a transparent per-metric
+  operationalization that reproduces the published rank ordering from stated
+  facts, and provides deterministic checks plus the Figure 1 generator.
+keywords:
+  - stablecoin risk
+  - tokenized Treasuries
+  - institutional diligence
+  - collateral eligibility
+  - contagion
+  - stablecoin regulation
+  - digital asset taxonomy
+  - reserve transparency
+  - settlement finality
+  - Silicon Valley Bank
+identifiers:
+  - type: url
+    value: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6483118"
+    description: "SSRN abstract page for the manuscript of record"
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+repository-code: "https://github.com/Research-Publications-and-Data/Seven-Dollars"
+url: "https://tokenization.systems"
+date-released: "2026-07-16"
+version: "1.0"

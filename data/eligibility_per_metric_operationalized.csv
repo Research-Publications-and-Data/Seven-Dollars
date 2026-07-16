@@ -1,0 +1,65 @@
+product,metric,weight,score,basis
+USDC,secondary_market_depth,0.20,1.0000,Stated deep secondary market class (S2.4); 30-day DEX volume 15.8 billion dollars stated (S7.2)
+USDC,instant_redemption_availability,0.15,1.0000,Instant issuer redemption stated (S4.6)
+USDC,maximum_observed_depeg,0.15,0.7111,"Stated 10-13 percent SVB depeg; rule takes the larger stated venue figure, 13 percent CEX spot (Abstract, S3.1)"
+USDC,liquidation_path_count,0.10,0.6667,Two stated exit mechanisms: deep secondary market and issuer redemption backup (S2.4); Table 7 key limiter (single redemption path) records issuer-path concentration
+USDC,business_hours_coverage,0.10,1.0000,Continuous 24/7 exit at stated deep scale (S2.4)
+USDC,transfer_restriction_model,0.10,1.0000,"No product-level restriction control stated; operator-level fallback: Circle is a Tier 1 CLII operator (0.92, Table 3) under the 50-state MTL regime, scored on a dimension set that includes freeze capability (S3)"
+USDC,reserve_collateral_transparency,0.10,1.0000,"Monthly Deloitte attestation plus disclosed 2a-7 Circle Reserve Fund structure (S1.1, Table 3)"
+USDC,contagion_independence,0.10,1.0000,No in-set dependency (Table 4); external anchor is a regulated TradFi custodian (BNY Mellon)
+PYUSD,secondary_market_depth,0.20,0.6500,"Stated high-velocity class: 849 million dollars 30-day DEX volume, 21.8 percent of market cap versus USDC's 20.5 percent, with the stated absolute-depth limiter (S2.4, S7.2, Table 7)"
+PYUSD,instant_redemption_availability,0.15,0.7500,"Issuer-direct redemption via the same regulated Paxos trust infrastructure, production mint/burn evidence (S2.4, S6.8); instant availability not separately stated"
+PYUSD,maximum_observed_depeg,0.15,0.9993,No depeg stated; S6.8 documents DEX VWAP within 0.03 percent of par through the October 2025 mint incident window
+PYUSD,liquidation_path_count,0.10,0.6667,Two stated exit mechanisms: issuer redemption (Paxos) and secondary market (S2.4)
+PYUSD,business_hours_coverage,0.10,1.0000,Continuous 24/7 exit at stated high-velocity scale (S2.4)
+PYUSD,transfer_restriction_model,0.10,1.0000,"freeze() function stated, NYDFS trust charter (S1.1)"
+PYUSD,reserve_collateral_transparency,0.10,1.0000,"Monthly Withum attestation, NYDFS trust segregation (S1.1, Table 3)"
+PYUSD,contagion_independence,0.10,1.0000,No in-set dependency (Table 4); external anchor is Paxos Trust custody of Treasury bills and cash equivalents
+USDS,secondary_market_depth,0.20,0.6000,"DEX-traded majority token of the stated-liquid DAI/USDS family market: 8.5 billion dollars, 64.8 percent of combined supply and growing (S1.1, S4.6)"
+USDS,instant_redemption_availability,0.15,0.5000,"Instant at-par PSM swap into USDC rather than fiat, production-tested at multi-billion flow (S1.1, Table 5)"
+USDS,maximum_observed_depeg,0.15,1.0000,"No depeg stated for USDS; token launched August 2024, after the March 2023 SVB event (S1.1)"
+USDS,liquidation_path_count,0.10,0.6667,Two stated exit mechanisms: DEX secondary market and PSM at-par swap (S1.1); S2.4 characterizes ultimate fiat liquidation as DEX-dependent
+USDS,business_hours_coverage,0.10,1.0000,Continuous 24/7 on-chain exit (S2.4 family architecture)
+USDS,transfer_restriction_model,0.10,0.5000,"Potential freeze function through a proxy-upgradeable contract; censorship-resistance properties stated as in flux (S4.7, S6.4)"
+USDS,reserve_collateral_transparency,0.10,0.2500,"On-chain data only, no independent attestation (Table 3); collateral composition stated as evolving (S8)"
+USDS,contagion_independence,0.10,0.5000,"In-set structural dependency on USDC via the family PSM (Table 7 key limiter; S1.1), not production-observed on this token: USDS launched August 2024, after SVB (S1.1)"
+USDT,secondary_market_depth,0.20,1.0000,"Stated deep secondary market class, centralized and decentralized venues (S2.4, S4.6)"
+USDT,instant_redemption_availability,0.15,0.5000,Issuer redemption promise with a stated qualification: terms of service historically allowed redemption in assets other than USD at the issuer's discretion (S4.1)
+USDT,maximum_observed_depeg,0.15,0.0511,"Stated 42.7 percent historical depeg, 2018 (Abstract, S7.2, S8)"
+USDT,liquidation_path_count,0.10,0.6667,Two stated exit mechanisms: deep secondary market and issuer redemption backup (S2.4)
+USDT,business_hours_coverage,0.10,1.0000,Continuous 24/7 exit at stated deep scale (S2.4)
+USDT,transfer_restriction_model,0.10,0.7500,"No product-level restriction control stated; operator-level fallback: Tether is a Tier 2 CLII operator (0.52, Table 3) under an offshore (BVI) regime with stated historical discretionary redemption terms (S4.1)"
+USDT,reserve_collateral_transparency,0.10,0.5000,"Quarterly BDO limited assurance, stated as below full-audit verification (S1.1, Table 3)"
+USDT,contagion_independence,0.10,1.0000,No in-set dependency (Table 4); external anchor is a regulated TradFi custodian (Cantor Fitzgerald)
+USDe,secondary_market_depth,0.20,0.5000,"DEX-traded, depth not characterized in the manuscript; stated exit is through secondary markets (S1.1, S2.4)"
+USDe,instant_redemption_availability,0.15,0.2500,No fiat redemption path stated (S1.1); Table 7 limiter records no instant fiat redemption; protocol redemption requires unwinding the basis trade (S2.4)
+USDe,maximum_observed_depeg,0.15,0.9833,Stated lowest maximum depeg among the twelve products surveyed: 0.75 percent (S7.2)
+USDe,liquidation_path_count,0.10,0.6667,Two stated exit mechanisms: secondary market and protocol redemption via basis-trade unwind (S2.4)
+USDe,business_hours_coverage,0.10,1.0000,Continuous 24/7 on-chain exit (S2.4)
+USDe,transfer_restriction_model,0.10,0.5000,"No restriction mechanism stated; operator (Cayman entity) and protocol-governance control only (S1.1, S2.1)"
+USDe,reserve_collateral_transparency,0.10,0.2500,On-chain-only transparency stated (S7.2 limiter) plus undisclosed CEX custody and insurance arrangements (S8)
+USDe,contagion_independence,0.10,0.5000,"No in-set dependency (Table 4), but the external anchor is crypto-native CEX hedging counterparties with the stated FTX precedent (S5.1)"
+DAI,secondary_market_depth,0.20,0.6000,Stated liquid secondary markets on decentralized exchanges (S4.6); DEX-dependent class (S2.4)
+DAI,instant_redemption_availability,0.15,0.5000,"Instant at-par PSM swap into USDC rather than fiat, production-tested at multi-billion flow (S1.1, Table 5)"
+DAI,maximum_observed_depeg,0.15,0.7556,"Stated SVB depeg to approximately 0.89 dollars, an 11 percent deviation (S1.1, Table 5)"
+DAI,liquidation_path_count,0.10,0.6667,Two stated exit mechanisms: DEX secondary market and PSM at-par swap (S1.1); S2.4 characterizes ultimate fiat liquidation as DEX-dependent
+DAI,business_hours_coverage,0.10,1.0000,Continuous 24/7 on-chain exit (S2.4)
+DAI,transfer_restriction_model,0.10,0.5000,"No restriction mechanism; protocol-governance control only (S2.1, S4.7)"
+DAI,reserve_collateral_transparency,0.10,0.2500,"On-chain data only, no attestation (Table 3)"
+DAI,contagion_independence,0.10,0.2500,"In-set dependency on USDC via the PSM with production-tested impairment: SVB March 2023, depeg to approximately 0.89 dollars (Tables 4 and 5)"
+USDG,secondary_market_depth,0.20,0.0500,"Stated near-zero 30-day DEX secondary-market depth (S7.2, Table 7)"
+USDG,instant_redemption_availability,0.15,0.5000,"Issuer redemption promise under MAS segregation, but stated never tested under stress and distribution untested for redemption at scale (S4.1, S6.3)"
+USDG,maximum_observed_depeg,0.15,0.5000,"Midpoint: stated untested under stress since the November 2024 launch (S6.3); an unobserved depeg record is uninformative, not perfect"
+USDG,liquidation_path_count,0.10,0.6667,Two stated exit mechanisms: issuer redemption and a growing (near-zero depth) secondary market (S2.4)
+USDG,business_hours_coverage,0.10,0.2500,"The only stated 24/7 venue is the DEX market at stated near-zero depth (S7.2, Table 7); around-the-clock availability is not stated for the issuer-redemption path (S2.4, S4.6)"
+USDG,transfer_restriction_model,0.10,1.0000,"Standard ERC-20 pause function with rate-limited supply controllers stated, MAS framework (S3)"
+USDG,reserve_collateral_transparency,0.10,1.0000,"Monthly KPMG attestation, segregated accounts at DBS stated (S1.1, S3, Table 3)"
+USDG,contagion_independence,0.10,1.0000,No in-set dependency (Table 4); external anchor is a regulated TradFi bank (DBS)
+OUSG,secondary_market_depth,0.20,0.0000,"Stated thin secondary market, whitelist-gated to approved counterparties only (S2.4)"
+OUSG,instant_redemption_availability,0.15,0.2500,"Instant pool exists but depends on Circle's BUIDL facility with a documented 23-hour outage; standard path is T+1 to T+3 KYC-gated (S2.4, Table 7)"
+OUSG,maximum_observed_depeg,0.15,0.5000,Midpoint: accumulating-NAV product with no peg to deviate from (S1.1); the peg-deviation metric does not directly apply
+OUSG,liquidation_path_count,0.10,1.0000,"Three stated liquidation paths: instant-redemption pool, secondary market sale, standard fund redemption (S2.4)"
+OUSG,business_hours_coverage,0.10,0.0000,"Stated business-hours limitation on the standard path with the depleted-weekend (2am Saturday) failure case (S2.4, S4.6)"
+OUSG,transfer_restriction_model,0.10,0.0000,"Whitelist transfer restriction model, approved counterparties only (S2.4, S3)"
+OUSG,reserve_collateral_transparency,0.10,0.5000,"Daily NAV published but no independent fund-level attestation (S3, Table 3)"
+OUSG,contagion_independence,0.10,0.2500,"In-set infrastructure dependency on USDC via the BUIDL pool with production-tested impairment: March 27, 2025 (Tables 4 and 5)"

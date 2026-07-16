@@ -1,0 +1,13 @@
+rank,product,composite,tier,key_limiter,in_primary_analysis
+1,USDC,0.777,A,Single redemption path,yes
+2,PYUSD,0.753,A,"Secondary market depth (absolute, not relative)",yes
+3,USDS,0.657,B,"USDC contagion via PSM; on-chain transparency only",yes
+4,USDT,0.657,B,42.7% historical depeg (2018),yes
+5,USDe,0.604,B,"No instant fiat redemption; CEX counterparty risk",yes
+6,DAI,0.589,C,USDC contagion via PSM,yes
+7,USDG,0.495,C,Near-zero DEX secondary market depth,yes
+8,OUSG,0.295,D,T+1 to T+3 KYC-gated redemption,yes
+,USDY,0.335,,"Two paths; KYC-gated, business-hours, T+1 or longer (reference only)",no
+,crvUSD,0.518,,"Curve DAO Tier-3 gateway (reference only)",no
+,USD1,0.518,,"No CLII: no public regulatory framework or attestation (reference only)",no
+,GHO,0.441,,"Aave DAO Tier-3 gateway; circular USDC/USDT dependencies (reference only)",no

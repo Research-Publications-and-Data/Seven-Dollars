@@ -1,0 +1,9 @@
+metric,weight,description
+secondary_market_depth,0.20,30-day DEX secondary-market trading depth
+instant_redemption_availability,0.15,Availability of an instant redemption path to fiat or cash
+maximum_observed_depeg,0.15,Worst historical peg deviation (full-history maximum-depeg specification)
+liquidation_path_count,0.10,Number of independent token-to-cash liquidation paths (quality-adjusted in the analysis)
+business_hours_coverage,0.10,Whether redemption is continuous or only during business hours
+transfer_restriction_model,0.10,Presence and scope of transfer restrictions or freeze authority
+reserve_collateral_transparency,0.10,Independence and cadence of reserve or collateral attestation
+contagion_independence,0.10,Independence from other in-set products' reserve or infrastructure exposure
