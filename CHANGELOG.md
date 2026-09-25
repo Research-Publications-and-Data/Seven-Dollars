@@ -2,6 +2,12 @@
 
 All notable changes to this replication package. Versions match the `CITATION.cff` version field.
 
+## [1.0.1] (2026-09-25)
+
+### Fixed
+
+- `eligibility_matrix.py` and `data/eligibility_per_metric_operationalized.csv`: the two PYUSD basis strings (instant redemption availability; maximum observed depeg) cited the October 2025 mint and burn evidence and the DEX VWAP within 0.03 percent of par as Section 6.8. In the SSRN v4 manuscript of record that evidence is in Section 6.7 (PYUSD: Operational Risk in Production), and Section 6.8 is the within-operator natural-experiments section, so both strings now cite S6.7. No score, weight, composite, tier or ordering changes; the acceptance test passes. The v1.0 tag, which the manuscript cites, keeps the old section pointers; its numbers are identical to this release's.
+
 ## [1.0] (2026-07-16)
 
 Initial public release, published alongside the SSRN v4 manuscript of record (abstract 6483118).

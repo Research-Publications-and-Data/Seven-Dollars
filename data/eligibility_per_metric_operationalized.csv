@@ -8,8 +8,8 @@ USDC,transfer_restriction_model,0.10,1.0000,"No product-level restriction contro
 USDC,reserve_collateral_transparency,0.10,1.0000,"Monthly Deloitte attestation plus disclosed 2a-7 Circle Reserve Fund structure (S1.1, Table 3)"
 USDC,contagion_independence,0.10,1.0000,No in-set dependency (Table 4); external anchor is a regulated TradFi custodian (BNY Mellon)
 PYUSD,secondary_market_depth,0.20,0.6500,"Stated high-velocity class: 849 million dollars 30-day DEX volume, 21.8 percent of market cap versus USDC's 20.5 percent, with the stated absolute-depth limiter (S2.4, S7.2, Table 7)"
-PYUSD,instant_redemption_availability,0.15,0.7500,"Issuer-direct redemption via the same regulated Paxos trust infrastructure, production mint/burn evidence (S2.4, S6.8); instant availability not separately stated"
-PYUSD,maximum_observed_depeg,0.15,0.9993,No depeg stated; S6.8 documents DEX VWAP within 0.03 percent of par through the October 2025 mint incident window
+PYUSD,instant_redemption_availability,0.15,0.7500,"Issuer-direct redemption via the same regulated Paxos trust infrastructure, production mint/burn evidence (S2.4, S6.7); instant availability not separately stated"
+PYUSD,maximum_observed_depeg,0.15,0.9993,No depeg stated; S6.7 documents DEX VWAP within 0.03 percent of par through the October 2025 mint incident window
 PYUSD,liquidation_path_count,0.10,0.6667,Two stated exit mechanisms: issuer redemption (Paxos) and secondary market (S2.4)
 PYUSD,business_hours_coverage,0.10,1.0000,Continuous 24/7 exit at stated high-velocity scale (S2.4)
 PYUSD,transfer_restriction_model,0.10,1.0000,"freeze() function stated, NYDFS trust charter (S1.1)"

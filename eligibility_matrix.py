@@ -95,8 +95,8 @@ SCORES = {
     },
     "PYUSD": {
         "secondary_market_depth": (0.65, "Stated high-velocity class: 849 million dollars 30-day DEX volume, 21.8 percent of market cap versus USDC's 20.5 percent, with the stated absolute-depth limiter (S2.4, S7.2, Table 7)"),
-        "instant_redemption_availability": (0.75, "Issuer-direct redemption via the same regulated Paxos trust infrastructure, production mint/burn evidence (S2.4, S6.8); instant availability not separately stated"),
-        "maximum_observed_depeg": (depeg_score(0.0003), "No depeg stated; S6.8 documents DEX VWAP within 0.03 percent of par through the October 2025 mint incident window"),
+        "instant_redemption_availability": (0.75, "Issuer-direct redemption via the same regulated Paxos trust infrastructure, production mint/burn evidence (S2.4, S6.7); instant availability not separately stated"),
+        "maximum_observed_depeg": (depeg_score(0.0003), "No depeg stated; S6.7 documents DEX VWAP within 0.03 percent of par through the October 2025 mint incident window"),
         "liquidation_path_count": (2 / 3, "Two stated exit mechanisms: issuer redemption (Paxos) and secondary market (S2.4)"),
         "business_hours_coverage": (1.00, "Continuous 24/7 exit at stated high-velocity scale (S2.4)"),
         "transfer_restriction_model": (1.00, "freeze() function stated, NYDFS trust charter (S1.1)"),
