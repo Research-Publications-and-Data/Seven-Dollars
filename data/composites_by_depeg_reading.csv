@@ -1,0 +1,41 @@
+depeg_reading,product,composite,tier
+"M, the market index (scores)",USDC,0.926,A
+"M, the market index (scores)",PYUSD,0.856,A
+"M, the market index (scores)",USDT,0.806,A
+"M, the market index (scores)",USDe,0.646,B
+"M, the market index (scores)",USDS,0.628,B
+"M, the market index (scores)",USDG,0.624,B
+"M, the market index (scores)",DAI,0.574,C
+"M, the market index (scores)",OUSG,0.313,D
+"P, the worst hour of all listed pairs together",USDC,0.930,A
+"P, the worst hour of all listed pairs together",PYUSD,0.859,A
+"P, the worst hour of all listed pairs together",USDT,0.786,A
+"P, the worst hour of all listed pairs together",USDe,0.603,B
+"P, the worst hour of all listed pairs together",USDS,,
+"P, the worst hour of all listed pairs together",USDG,0.625,B
+"P, the worst hour of all listed pairs together",DAI,0.573,C
+"P, the worst hour of all listed pairs together",OUSG,0.313,D
+"H, the worst hour on one exchange",USDC,0.914,A
+"H, the worst hour on one exchange",PYUSD,0.858,A
+"H, the worst hour on one exchange",USDT,0.786,A
+"H, the worst hour on one exchange",USDe,0.603,B
+"H, the worst hour on one exchange",USDS,,
+"H, the worst hour on one exchange",USDG,0.623,B
+"H, the worst hour on one exchange",DAI,0.572,C
+"H, the worst hour on one exchange",OUSG,0.313,D
+"T, the worst single trade",USDC,0.817,A
+"T, the worst single trade",PYUSD,0.856,A
+"T, the worst single trade",USDT,0.767,A
+"T, the worst single trade",USDe,0.530,C
+"T, the worst single trade",USDS,,
+"T, the worst single trade",USDG,0.593,C
+"T, the worst single trade",DAI,0.562,C
+"T, the worst single trade",OUSG,0.313,D
+"M, 3-year window to March 31, 2026",USDC,0.964,A
+"M, 3-year window to March 31, 2026",PYUSD,0.856,A
+"M, 3-year window to March 31, 2026",USDT,0.814,A
+"M, 3-year window to March 31, 2026",USDe,0.646,B
+"M, 3-year window to March 31, 2026",USDS,0.628,B
+"M, 3-year window to March 31, 2026",USDG,0.624,B
+"M, 3-year window to March 31, 2026",DAI,0.608,B
+"M, 3-year window to March 31, 2026",OUSG,0.313,D

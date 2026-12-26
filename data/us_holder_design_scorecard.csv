@@ -1,12 +1,12 @@
 product,m1_kyc_depth,m2_redemption_channel,m3_jurisdiction,m4_geofencing_posture,m5_legal_character,classification
 USDC,Full,Hybrid,US,Allow-US,Payment-stablecoin (PPSI-eligible),For US holders
-USDT,None to Light,Hybrid,Offshore,Ambiguous,Off-shore variant,Offshore-targeted
+USDT,None to Light,Hybrid,Offshore,Block-US,Off-shore variant,Offshore-targeted
 USDS,None,DeFi-only,Offshore (decentralized),Allow-US,Non-PPSI (decentralized),For US holders
 PYUSD,Full,Hybrid,US,Allow-US,Payment-stablecoin (PPSI-eligible),For US holders
 RLUSD,Full,Hybrid (Issuer-direct dominant),US,Allow-US,Payment-stablecoin (PPSI-eligible),For US holders
 USDe,None to Light,Hybrid,Offshore,Block-US,Synthetic,Offshore-targeted
-FDUSD,Light to Full,Hybrid,Offshore,Ambiguous,PPSI-aspirant ambiguous,Boundary case
-USDY,Full,Issuer-direct (non-US only),US-organized; Offshore in distribution,Block-US (Reg S),Off-shore variant,Offshore-targeted
-USDM,Full,Hybrid (non-US only),Offshore (Bermuda),Block-US,Off-shore variant (yield-bearing),Offshore-targeted
-USD1,None to Light,DeFi-only or undocumented,US-affiliated (unclear),Ambiguous,PPSI-ineligible (political-entity risk),Boundary case
+FDUSD,Light to Full,Hybrid,Offshore (BVI since August 2025),Block-US,Off-shore variant,Offshore-targeted
+USDY,Full,Issuer-direct (non-US only),Offshore (BVI since December 2025),Block-US (Reg S),Off-shore variant,Offshore-targeted
+USDM,Full,Secondary markets only (primary market closed August 2025),Offshore (Bermuda),Block-US,Off-shore variant (yield-bearing),Offshore-targeted
+USD1,Full,Hybrid,US,Allow-US,Payment-stablecoin (PPSI-eligible),For US holders
 FRAX,None,DeFi-only,Offshore (decentralized),Allow-US,Non-PPSI (algorithmic-collateral),For US holders

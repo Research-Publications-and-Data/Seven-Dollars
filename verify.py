@@ -1,57 +1,46 @@
 #!/usr/bin/env python3
-"""A3 Seven Dollars: reproducibility checks over the published scoring data.
+"""A3 Seven Dollars: an independent check of Table 7 and of the published data.
 
-Seven Dollars is a comparative framework paper, not an econometric one. Its
-of-record analytical result is the per-product collateral-eligibility COMPOSITE
-(Table 7) and the CLII operator scores (Section 3). The eight underlying
-per-metric values behind each composite are the author's per-product assessment
-developed in the Article; they are NOT separately tabulated in the manuscript,
-so this package does not reconstruct them (with eight unknowns and one composite
-per product the system is underdetermined, and inventing values would be wrong).
+eligibility_matrix.py computes the composites of Table 7 from the scoring rules.
+This script does not import it. It starts from the data files alone, so that a
+fault in one of the two shows in the other:
 
-What IS deterministic and fully reproducible from the published data:
-
-  1. Tier assignment. Each product's tier is a pure function of its composite and
-     the Table 7 cutoffs (A >= 0.70; B 0.60 to 0.70; C 0.50 to 0.60; D < 0.50).
-     This check recomputes every primary-set tier from the composite and asserts
-     it matches the published tier.
-  2. CLII ordering. The Section 3 CLII scores rank Circle > Paxos > Ondo > Tether
+  1. Composites. Each composite of Table 7 is the sum of its eight cells in
+     data/eligibility_per_metric_operationalized.csv times their weights in
+     data/eligibility_metrics_weights.csv.
+  2. Tiers. Each tier follows from the composite and the Table 7 cutoffs (A at or
+     above 0.70; B 0.60 to 0.70; C 0.50 to 0.60; D below 0.50). Where the four depeg
+     readings of Table 7c give different tiers, Table 7 prints the range, and this
+     check recomputes it from data/composites_by_depeg_reading.csv.
+  3. Ranks. Composites less than 0.05 apart are not ranked against each other and
+     share a range of ranks. This check recomputes the ranges.
+  4. CLII ordering. The Section 3 CLII scores rank Circle > Paxos > Ondo > Tether
      > MakerDAO/Sky; this check asserts the strict ordering.
-  3. Weight normalisation. The eight eligibility-metric weights sum to 1.0.
+  5. Weight normalisation. The eight eligibility-metric weights sum to 1.0.
+  6. Figure 1. The coordinates in figure1/A3_figure1_divergence_map.py are the
+     composites of Table 7 and the CLII scores of Section 3 (USDe has no CLII score).
 
 Run: python3 verify.py   (standard library only; no third-party dependencies)
 Exit code 0 and "acceptance test PASSED" on success; a failing assertion means
-the encoded data, not the paper, is wrong.
+that the data files and the paper no longer agree.
 """
 
 import csv
 import os
+import re
 import sys
-from decimal import Decimal, ROUND_HALF_UP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 
 # Table 7 tier cutoffs (manuscript Section 7.2).
 TIER_CUTOFFS = [("A", 0.70), ("B", 0.60), ("C", 0.50), ("D", 0.0)]
+# Composites closer than this are not ranked against each other (Section 7.2).
+RANK_LIMIT = 0.05
 
 
-def tier_of(composite_str):
-    """Return the tier letter for a composite per the Table 7 cutoffs.
-
-    The composite is the raw CSV string, rounded half-up to two decimals with
-    Decimal (not float: the literal 0.495 is stored just below 0.495, so
-    float round() would give 0.49). This is how the paper's Table 7 resolves
-    its one boundary case: USDG at 0.495 sits just below the stated C/D cutoff
-    (D below 0.50) yet is published as Tier C, because 0.495 rounds half-up to
-    0.50, the C floor. Two-decimal round-half-up reproduces every product's
-    published tier, including USDG. See NOTES.md.
-    """
-    c = Decimal(composite_str).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    for letter, lo in TIER_CUTOFFS:
-        if c >= Decimal(str(lo)):
-            return letter
-    return "D"
+def tier_of(composite):
+    return next(letter for letter, lo in TIER_CUTOFFS if composite >= lo)
 
 
 def load(name):
@@ -61,46 +50,81 @@ def load(name):
 
 def main():
     failures = []
-
-    # --- Check 1: tier = f(composite, cutoffs) reproduces Table 7 -------------
-    elig = load("collateral_eligibility.csv")
-    primary = [r for r in elig if r["in_primary_analysis"] == "yes"]
+    primary = [r for r in load("collateral_eligibility.csv") if r["in_primary_analysis"] == "yes"]
     assert len(primary) == 8, f"expected 8 primary products, got {len(primary)}"
-    for r in primary:
-        got = tier_of(r["composite"])
-        if got != r["tier"]:
-            failures.append(
-                f"tier mismatch for {r['product']}: composite {r['composite']} "
-                f"-> computed {got}, published {r['tier']}"
-            )
-    # composites must be strictly descending by rank (Table 7 is rank-ordered)
-    ranks = [(int(r["rank"]), float(r["composite"])) for r in primary]
-    ranks.sort()
-    for (_, a), (_, b) in zip(ranks, ranks[1:]):
-        if not a >= b:
-            failures.append(f"composites not rank-ordered: {a} then {b}")
+    names = [r["product"] for r in primary]
 
-    # --- Check 2: CLII strict ordering (Section 3) ---------------------------
+    # --- Check 1: composites from the cells and the weights -------------------
+    weight = {r["metric"]: float(r["weight"]) for r in load("eligibility_metrics_weights.csv")}
+    cells = {}
+    for r in load("eligibility_per_metric_operationalized.csv"):
+        cells.setdefault(r["product"], {})[r["metric"]] = float(r["score"])
+    total = {}
+    for r in primary:
+        p = r["product"]
+        if set(cells.get(p, {})) != set(weight):
+            failures.append(f"{p}: the cells do not cover the eight metrics")
+            continue
+        total[p] = sum(weight[m] * s for m, s in cells[p].items())
+        if abs(total[p] - float(r["composite"])) > 0.0006:   # cells have four decimals, composites three
+            failures.append(f"{p}: the cells give {total[p]:.4f}, Table 7 has {r['composite']}")
+
+    # --- Check 2: tiers and tier ranges ---------------------------------------
+    by_reading = {}
+    for r in load("composites_by_depeg_reading.csv"):
+        if "window" not in r["depeg_reading"] and r["composite"]:   # M, P, H and T
+            by_reading.setdefault(r["product"], []).append(tier_of(float(r["composite"])))
+    for r in primary:
+        got = tier_of(float(r["composite"]))
+        if got != r["tier"]:
+            failures.append(f"tier of {r['product']}: computed {got}, published {r['tier']}")
+        t = sorted(set(by_reading[r["product"]]))
+        want = t[0] if len(t) == 1 else f"{t[0]} to {t[-1]}"
+        if want != r["tier_range"]:
+            failures.append(f"tier range of {r['product']}: computed {want}, published {r['tier_range']}")
+
+    # --- Check 3: order and ranks ---------------------------------------------
+    if sorted(names, key=total.get, reverse=True) != names:
+        failures.append(f"Table 7 is not in the order of its composites: {names}")
+    for r in primary:
+        near = [i + 1 for i, q in enumerate(names) if abs(total[q] - total[r["product"]]) < RANK_LIMIT]
+        want = str(near[0]) if len(near) == 1 else f"{near[0]} to {near[-1]}"
+        if want != r["rank"]:
+            failures.append(f"rank of {r['product']}: computed {want}, published {r['rank']}")
+
+    # --- Check 4: CLII strict ordering (Section 3) ----------------------------
     clii = load("clii_scores.csv")
     order = ["Circle", "Paxos", "Ondo", "Tether", "MakerDAO/Sky"]
     by_op = {r["operator"]: float(r["clii"]) for r in clii}
     for hi, lo in zip(order, order[1:]):
         if not by_op[hi] > by_op[lo]:
-            failures.append(
-                f"CLII ordering broken: {hi} ({by_op[hi]}) not > {lo} ({by_op[lo]})"
-            )
+            failures.append(f"CLII ordering broken: {hi} ({by_op[hi]}) not > {lo} ({by_op[lo]})")
 
-    # --- Check 3: eligibility weights sum to 1.0 -----------------------------
-    weights = load("eligibility_metrics_weights.csv")
-    wsum = round(sum(float(r["weight"]) for r in weights), 6)
+    # --- Check 5: eligibility weights sum to 1.0 ------------------------------
+    wsum = round(sum(weight.values()), 6)
     if wsum != 1.0:
         failures.append(f"metric weights sum to {wsum}, expected 1.0")
 
-    # --- report --------------------------------------------------------------
+    # --- Check 6: the coordinates of Figure 1 ---------------------------------
+    with open(os.path.join(HERE, "figure1", "A3_figure1_divergence_map.py"), encoding="utf-8") as f:
+        drawn = {n: (float(x), float(y)) for n, x, y in
+                 re.findall(r"^    \('(\w+)\*?',\s+([\d.]+),\s*([\d.]+),", f.read(), re.M)}
+    x_of = {r["product"]: float(r["clii"]) for r in clii}
+    x_of["PYUSD"] = x_of["USDG"]   # the same operator, Paxos
+    y_of = {r["product"]: float(r["composite"]) for r in primary}
+    if set(drawn) != set(y_of) - {"USDS"}:
+        failures.append(f"Figure 1 draws {sorted(drawn)}")
+    for p, (x, y) in drawn.items():
+        if y != y_of.get(p) or (p != "USDe" and x != x_of.get(p)):
+            failures.append(f"Figure 1 draws {p} at {x}, {y}; the data files have {x_of.get(p)}, {y_of.get(p)}")
+
+    # --- report ---------------------------------------------------------------
     print("A3 Seven Dollars reproducibility checks")
-    print(f"  primary products:        {len(primary)} (tiers recomputed from composites)")
+    print(f"  primary products:        {len(primary)} (composites recomputed from {sum(map(len, cells.values()))} cells, tiers and ranks from the composites)")
+    print("  Table 7:                 " + "; ".join(f"{r['rank']}: {r['product']} {r['composite']} {r['tier_range']}" for r in primary))
     print(f"  CLII operators ordered:  {' > '.join(order)}")
     print(f"  metric weights sum:      {wsum}")
+    print(f"  Figure 1 coordinates:    {len(drawn)} products as in the data files")
     if failures:
         print("\nacceptance test FAILED:")
         for f in failures:

@@ -5,11 +5,13 @@ Committed exhibit source (AD-017 exhibit triple: caption .md + source .py +
 rendered .png). Writes A3_figure1_divergence_map.png alongside this script.
 
 Coordinates use paper-authoritative values (manuscript Section 3 CLII x-axis,
-Section 4 Collateral Eligibility y-axis). USDe has no CLII score (Section 3
-scope boundary, qualitative only) so it is plotted with an open marker and an
-asterisk. The three brown links are the SVB-confirmed contagion dependencies
-(two solid in-set links from USDC; one dashed indirect DAI-OUSG shared-Ethereum
-link, Scenario C). Arrowheads are drawn OUTSIDE the destination markers
+Section 7.2 Collateral Eligibility y-axis). USDe's operator has no CLII score
+(Section 3), so USDe is plotted with an open marker and an asterisk. The brown
+links are the dependencies of Table 5. The heavy solid link
+(USDC to DAI) is the one that production has tested to the point of impairment
+(SVB, March 2023). The light solid links (USDC to OUSG; USDC, USDT and PYUSD to
+USDe) have not been. One dashed link is the indirect DAI-OUSG shared-Ethereum
+link (Scenario C). Arrowheads are drawn OUTSIDE the destination markers
 (shrinkB > marker radius) so the on-plot direction is visible, not only the
 legend glyph.
 """
@@ -53,13 +55,13 @@ ax.plot([0, 1.05], [0, 1.05], linestyle='--', color='#BBBBBB', linewidth=1.2, zo
 # ---------- data points ----------
 products = [
     # name,    x,    y,     fill,      label_ha, label_dx, label_dy, marker
-    ('USDC',  0.92, 0.777, '#333333', 'center',  0.00,   0.114, 'filled'),
-    ('PYUSD', 0.83, 0.753, '#555555', 'right',  -0.08,   0.00, 'filled'),
-    ('USDT',  0.52, 0.657, '#777777', 'right',  -0.08,   0.00, 'filled'),
-    ('USDe*', 0.06, 0.604, '#BBBBBB', 'center',  0.00,   0.14, 'open'),
-    ('DAI',   0.15, 0.589, '#AAAAAA', 'center',  0.00,  -0.14, 'filled'),
-    ('USDG',  0.83, 0.495, '#555555', 'left',    0.08,   0.00, 'filled'),
-    ('OUSG',  0.61, 0.295, '#666666', 'center',  0.00,  -0.14, 'filled'),
+    ('USDC',  0.92, 0.926, '#333333', 'center',  0.00,   0.114, 'filled'),
+    ('PYUSD', 0.83, 0.856, '#555555', 'right',  -0.045,  -0.065, 'filled'),
+    ('USDT',  0.52, 0.806, '#777777', 'center',  0.00,  -0.105, 'filled'),
+    ('USDe*', 0.06, 0.646, '#BBBBBB', 'center',  0.00,   0.105, 'open'),
+    ('DAI',   0.15, 0.574, '#AAAAAA', 'center',  0.00,  -0.105, 'filled'),
+    ('USDG',  0.83, 0.624, '#555555', 'left',    0.055,  0.00, 'filled'),
+    ('OUSG',  0.61, 0.313, '#666666', 'left',    0.055,  0.00, 'filled'),
 ]
 
 coords = {}
@@ -82,16 +84,25 @@ for name, x, y, fill, lha, ldx, ldy, marker in products:
 # (radius ~12.6 pt) so the arrowhead lands OUTSIDE the destination circle and is
 # visible on-plot rather than hidden under the marker (zorder 5 > arrow zorder 3).
 # Candidate (b) of the a3_polish Figure 1 caption-precision items.
-arrow_kw = dict(arrowstyle='-|>', color='#8B4513', linewidth=2.5, zorder=3,
-                connectionstyle='arc3,rad=0.15', mutation_scale=20,
-                shrinkA=14, shrinkB=17)
+HEAVY = dict(arrowstyle='-|>', color='#8B4513', linewidth=2.8, zorder=4,
+             mutation_scale=20, shrinkA=14, shrinkB=17)
+LIGHT = dict(arrowstyle='-|>', color='#C4875A', linewidth=1.3, zorder=3,
+             mutation_scale=13, shrinkA=14, shrinkB=16)
 
-ax.add_patch(FancyArrowPatch(coords['USDC'], coords['DAI'], **arrow_kw))
-ax.add_patch(FancyArrowPatch(coords['USDC'], coords['OUSG'], **arrow_kw))
+
+def link(a, b, rad, style):
+    ax.add_patch(FancyArrowPatch(coords[a], coords[b], connectionstyle=f'arc3,rad={rad}', **style))
+
+
+link('USDC', 'DAI', -0.44, HEAVY)     # tested to impairment: SVB, March 2023
+link('USDC', 'OUSG', 0.04, LIGHT)    # limited availability on March 27, 2025, no impairment at OUSG
+link('USDT', 'USDe', 0.10, LIGHT)   # USDe holds USDT, PYUSD and USDC as backing
+link('PYUSD', 'USDe', 0.17, LIGHT)
+link('USDC', 'USDe', 0.19, LIGHT)
 
 # DAI -> OUSG is the INDIRECT shared-infrastructure link (Scenario C: DAI and
-# OUSG share Ethereum settlement infrastructure), distinct from the two DIRECT
-# contagion links above. Drawn DASHED to mark it indirect, with a SOLID head so
+# OUSG share Ethereum settlement infrastructure), distinct from the DIRECT
+# dependencies above. Drawn DASHED to mark it indirect, with a SOLID head so
 # direction reads cleanly.
 #
 # Both the dashed shaft and the solid head are sampled from the SAME quadratic
@@ -104,7 +115,7 @@ _P0 = np.array(coords['DAI'], float)
 _P1 = np.array(coords['OUSG'], float)
 _M = (_P0 + _P1) / 2.0
 _d = _P1 - _P0
-_ctrl = _M + 0.15 * np.array([_d[1], -_d[0]])   # arc3 rad=0.15 control point (data)
+_ctrl = _M + 0.24 * np.array([_d[1], -_d[0]])   # arc3 rad=0.24 control point (data)
 
 _tr = ax.transData.transform
 _inv = ax.transData.inverted().transform
@@ -143,7 +154,7 @@ ax.add_patch(FancyArrowPatch(tuple(_inv(_bez(_t_base))), tuple(_inv(_bez(_t_tip)
              mutation_scale=20))
 
 # ---------- SVB callout: right of USDC, two lines so it fits inside chart ----------
-ax.text(0.965, 0.78, 'Broke\nduring SVB', fontsize=8.5, fontstyle='italic',
+ax.text(0.965, 0.926, 'Broke\nduring SVB', fontsize=8.5, fontstyle='italic',
         color='#888888', ha='left', va='center', zorder=7,
         bbox=dict(boxstyle='square,pad=0.1', facecolor='white',
                   edgecolor='none', alpha=0.9))
@@ -155,7 +166,7 @@ fig.text(0.50, 0.897, 'A Comparative Framework for Major Dollar-Denominated Digi
          fontsize=12, color='#555555', ha='center', va='top')
 
 # ---------- tagline (inside axes, upper right -- clear of all data) ----------
-ax.text(0.53, 1.003, 'Regulation ≠ Equivalence', fontsize=16, fontweight='bold',
+ax.text(0.245, 0.085, 'Regulation ≠ Equivalence', fontsize=16, fontweight='bold',
         color='#333333', ha='center', va='center', zorder=8,
         bbox=dict(boxstyle='round,pad=0.5', facecolor='#F5F5F5',
                   edgecolor='#DDDDDD', linewidth=0.6))
@@ -165,31 +176,37 @@ leg_kw = dict(fontsize=7.5, color='#888888', va='center_baseline',
               transform=ax.transAxes)
 
 # row 1: fill shade
-ax.scatter([0.955], [0.155], s=40, c='#666666', edgecolors='black', linewidths=0.5,
+ax.scatter([0.955], [0.200], s=40, c='#666666', edgecolors='black', linewidths=0.5,
            transform=ax.transAxes, zorder=8, clip_on=False)
-ax.text(0.935, 0.155, 'Darker = more regulated', ha='right', **leg_kw)
+ax.text(0.935, 0.200, 'Darker = more regulated', ha='right', **leg_kw)
 
-# row 2: direct contagion arrow (solid)
-ax.annotate('', xy=(0.970, 0.115), xytext=(0.940, 0.115), xycoords='axes fraction',
-            arrowprops=dict(arrowstyle='-|>', color='#8B4513', linewidth=1.2,
-                            mutation_scale=10))
-ax.text(0.935, 0.115, 'Direct contagion (reserve / infrastructure)', ha='right', **leg_kw)
+# row 2: dependency tested to impairment (heavy solid)
+ax.annotate('', xy=(0.972, 0.155), xytext=(0.938, 0.155), xycoords='axes fraction',
+            arrowprops=dict(arrowstyle='-|>', color='#8B4513', linewidth=2.2,
+                            mutation_scale=11))
+ax.text(0.935, 0.155, 'Direct contagion, seen in SVB', ha='right', **leg_kw)
 
-# row 3: indirect shared-infrastructure link (dashed line, solid head)
-ax.plot([0.940, 0.9625], [0.065, 0.065], linestyle='dashed', color='#8B4513',
+# row 3: dependency not impaired so far (light solid)
+ax.annotate('', xy=(0.972, 0.115), xytext=(0.938, 0.115), xycoords='axes fraction',
+            arrowprops=dict(arrowstyle='-|>', color='#C4875A', linewidth=1.1,
+                            mutation_scale=9))
+ax.text(0.935, 0.115, 'Direct dependency, no contagion seen so far', ha='right', **leg_kw)
+
+# row 4: indirect shared-infrastructure link (dashed line, solid head)
+ax.plot([0.940, 0.9625], [0.075, 0.075], linestyle='dashed', color='#8B4513',
         linewidth=1.1, transform=ax.transAxes, clip_on=False)
-ax.annotate('', xy=(0.970, 0.065), xytext=(0.9625, 0.065), xycoords='axes fraction',
+ax.annotate('', xy=(0.972, 0.075), xytext=(0.9625, 0.075), xycoords='axes fraction',
             arrowprops=dict(arrowstyle='-|>', color='#8B4513', linewidth=1.1,
                             mutation_scale=10))
-ax.text(0.935, 0.065, 'Indirect shared-infrastructure link', ha='right', **leg_kw)
+ax.text(0.935, 0.075, 'Indirect shared-infrastructure link', ha='right', **leg_kw)
 
-# row 4: dashed diagonal
-ax.plot([0.940, 0.970], [0.015, 0.015], linestyle='--', color='#BBBBBB', linewidth=0.9,
+# row 5: dashed diagonal
+ax.plot([0.940, 0.970], [0.035, 0.035], linestyle='--', color='#BBBBBB', linewidth=0.9,
         transform=ax.transAxes, clip_on=False)
-ax.text(0.935, 0.015, 'No-divergence expectation', ha='right', **leg_kw)
+ax.text(0.935, 0.035, 'Equal values on the two scales', ha='right', **leg_kw)
 
 # USDe asterisk note (above legend rows)
-ax.text(0.935, 0.215, '* USDe CLII unscored', ha='right', **leg_kw)
+ax.text(0.935, 0.245, '* USDe CLII unscored', ha='right', **leg_kw)
 
 # ---------- layout ----------
 plt.subplots_adjust(left=0.11, right=0.96, top=0.86, bottom=0.13)
@@ -206,14 +223,15 @@ if w != 1950 or h != 1300:
     canvas.save(hires_path, dpi=(300, 300))
 print(f'Saved: {hires_path}')
 
-# ---------- save social crop (1200x630); scratch surface, not committed ----------
-social_path = os.environ.get('A3_SOCIAL_OUT', '/tmp/A3_cover_social.png')
-img = Image.open(hires_path)
-w, h = img.size
-scale = 1200 / w
-img_resized = img.resize((1200, int(h * scale)), Image.LANCZOS)
-img_resized.crop((0, 10, 1200, 640)).save(social_path, dpi=(300, 300))
-print(f'Saved social crop: {social_path}')
+# ---------- save social crop (1200x630) when A3_SOCIAL_OUT is set ----------
+social_path = os.environ.get('A3_SOCIAL_OUT', '')
+if social_path:
+    img = Image.open(hires_path)
+    w, h = img.size
+    scale = 1200 / w
+    img_resized = img.resize((1200, int(h * scale)), Image.LANCZOS)
+    img_resized.crop((0, 10, 1200, 640)).save(social_path, dpi=(300, 300))
+    print(f'Saved social crop: {social_path}')
 
 plt.close()
 print('Done.')

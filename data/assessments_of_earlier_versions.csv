@@ -1,0 +1,9 @@
+product,composite,tier,assessment_versions_1_to_7,tier_versions_1_to_7,difference
+USDC,0.926,A,0.777,A,+0.149
+PYUSD,0.856,A,0.753,A,+0.103
+USDT,0.806,A,0.657,B,+0.149
+USDe,0.646,B to C,0.604,B,+0.042
+USDS,0.628,B,0.657,B,-0.029
+USDG,0.624,B to C,0.495,C,+0.129
+DAI,0.574,C,0.589,C,-0.015
+OUSG,0.313,D,0.295,D,+0.018

@@ -1,13 +1,13 @@
-rank,product,composite,tier,key_limiter,in_primary_analysis
-1,USDC,0.777,A,Single redemption path,yes
-2,PYUSD,0.753,A,"Secondary market depth (absolute, not relative)",yes
-3,USDS,0.657,B,"USDC contagion via PSM; on-chain transparency only",yes
-4,USDT,0.657,B,42.7% historical depeg (2018),yes
-5,USDe,0.604,B,"No instant fiat redemption; CEX counterparty risk",yes
-6,DAI,0.589,C,USDC contagion via PSM,yes
-7,USDG,0.495,C,Near-zero DEX secondary market depth,yes
-8,OUSG,0.295,D,T+1 to T+3 KYC-gated redemption,yes
-,USDY,0.335,,"Two paths; KYC-gated, business-hours, T+1 or longer (reference only)",no
-,crvUSD,0.518,,"Curve DAO Tier-3 gateway (reference only)",no
-,USD1,0.518,,"No CLII: no public regulatory framework or attestation (reference only)",no
-,GHO,0.441,,"Aave DAO Tier-3 gateway; circular USDC/USDT dependencies (reference only)",no
+rank,product,composite,tier,tier_range,key_limiter,in_primary_analysis
+1,USDC,0.926,A,A,12.2% depeg during SVB; two of three exit paths,yes
+2 to 3,PYUSD,0.856,A,A,"Secondary market depth (absolute, not relative); no near-instant redemption stated",yes
+2 to 3,USDT,0.806,A,A,Qualified issuer redemption; quarterly attestation,yes
+4 to 6,USDe,0.646,B,B to C,No instant fiat redemption; market depth not characterized,yes
+4 to 6,USDS,0.628,B,B,Depth mostly on decentralized exchanges; redemption through the PSM into USDC; on-chain transparency only,yes
+4 to 6,USDG,0.624,B,B to C,Near-zero depth on decentralized exchanges; redemption untested at scale,yes
+7,DAI,0.574,C,C,As USDS; impaired together with USDC in March 2023,yes
+8,OUSG,0.313,D,D,Whitelist-gated market; T+1 to T+3 KYC-gated redemption,yes
+,USDY,0.335,,,"Two paths; KYC-gated, business-hours, T+1 or longer (the author's assessment in versions 1 to 7, not scored by the rules)",no
+,crvUSD,0.518,,,"Curve DAO Tier-3 gateway (the author's assessment in versions 1 to 7, not scored by the rules)",no
+,USD1,0.518,,,"Not CLII-scored; composite set before its reserve reports were taken into account (the author's assessment in versions 1 to 7, not scored by the rules)",no
+,GHO,0.441,,,"Aave DAO Tier-3 gateway; circular USDC/USDT dependencies (the author's assessment in versions 1 to 7, not scored by the rules)",no

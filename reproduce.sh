@@ -11,17 +11,26 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
-echo "[1/3] verify.py  reproducibility checks (standard library only)"
-echo "      tier = f(composite, cutoffs) reproduces Table 7; CLII ordering; weights sum to 1.0"
+echo "[1/5] verify.py  reproducibility checks (standard library only)"
+echo "      Table 7 from the data files alone: composites, tiers, ranks; CLII ordering; weights; coordinates of Figure 1"
 python3 "$HERE/verify.py"
 echo
 
-echo "[2/3] eligibility_matrix.py  Section 7.3 operationalization exhibit (standard library only)"
-echo "      rule-based per-metric matrix; mechanical composites reproduce the published ORDERING (not the values)"
+echo "[2/5] depeg_readings.py  depeg readings against the exchanges' own records (standard library only)"
+python3 "$HERE/depeg_readings.py"
+echo
+
+echo "[3/5] eligibility_matrix.py  the scoring rules and the composites of Table 7 (standard library only)"
+echo "      the 64 cells of Table 7a; twelve alternative readings; the assessments of earlier versions;"
+echo "      every depeg reading of Table 7d"
 python3 "$HERE/eligibility_matrix.py"
 echo
 
-echo "[3/3] figure1  regenerate the divergence map (needs matplotlib, numpy, pillow)"
+echo "[4/5] usde_staked_share.py  staked share of USDe from Ethereum state (standard library only)"
+python3 "$HERE/usde_staked_share.py"
+echo
+
+echo "[5/5] figure1  regenerate the divergence map (needs matplotlib, numpy, pillow)"
 echo "      writes figure1/A3_figure1_divergence_map.png"
 python3 "$HERE/figure1/A3_figure1_divergence_map.py"
 echo

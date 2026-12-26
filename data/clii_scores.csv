@@ -1,6 +1,6 @@
-operator,product,clii,clii_tier,licensing_model,attestation,cumulative_fees_usd_jan2023_mar2026
-Circle,USDC,0.92,1,US state MTLs (50 states + DC),Monthly (Deloitte),5.05e9
-Paxos,USDG,0.83,1,MAS + MiCA + OCC (affiliate),Monthly (KPMG),
-Ondo,OUSG,0.61,2,Delaware LP + Oasis Pro (TA/ATS/BD),Daily NAV; no independent fund attestation,
-Tether,USDT,0.52,2,BVI + El Salvador,"Quarterly (BDO, limited assurance)",13.59e9
-MakerDAO/Sky,DAI,0.15,3,No license; protocol governance,None (on-chain data only),
+operator,product,clii,clii_tier,licensing_model,attestation,revenue_usd_jan2023_mar2026,revenue_source
+Circle,USDC,0.92,1,"US state MTLs (46 states, DC, PR); MiCA + MAS (affiliates)",Monthly (Deloitte),6.381e9,"Reserve income in Circle Internet Group's filings: 1430.606 (2023), 1661.084 (2024), 2636.822 (2025) and 652.508 (first quarter of 2026) million dollars (Forms 424B4, 10-K and 10-Q). Before payments to distributors"
+Paxos,USDG,0.83,1,MAS + MiCA + OCC (affiliate),Monthly (KPMG),,
+Ondo,OUSG,0.61,2,Delaware LP + Oasis Pro (TA/ATS/BD),Daily NAV; annual audit; no monthly attestation,,
+Tether,USDT,0.52,2,"El Salvador (relocated from BVI, January 2025)","Quarterly (BDO, reasonable assurance)",13.59e9,"Cumulative fees estimated by a vendor (Token Terminal); far below the net profits in Tether's own releases (more than 30 billion dollars for the same months), so the paper builds no ratio on it"
+MakerDAO/Sky,DAI,0.15,3,No license; protocol governance,None (on-chain data only),,

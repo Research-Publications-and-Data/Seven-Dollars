@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: "Seven Dollars: A Comparative Framework for Major Dollar-Denominated Digital Products"
 message: "If you use this code or data, please cite as follows."
-type: article
+type: software
 authors:
   - family-names: "Zukowski"
     given-names: "Zach"
@@ -10,26 +10,27 @@ authors:
     affiliation: "Tokenization Systems"
 abstract: >-
   Seven dollar-denominated digital products (USDC, USDT, USDG, PYUSD, DAI,
-  USDe, OUSG) share a denomination and a target price and little else that
-  bears on institutional diligence. A four-dimension taxonomy (legal claim
+  USDe, OUSG) share a denomination, and all but OUSG a target price of one
+  dollar. They share little else that bears on institutional diligence. A four-dimension taxonomy (legal claim
   type, system of record architecture, insolvency regime, and collateral
   operability profile) classifies the products and predicts which categories
   of the Minimum Viable Equivalence Pack (MVEP) diligence framework bind for
   each type. The Control Layer Intensity Index (CLII) is extended to five
-  operators, contagion dependencies are mapped across the product set, each
-  product is stress-tested against the Silicon Valley Bank scenario applied
+  of the six operators, contagion dependencies are mapped across the product
+  set, five of the seven products are stress-tested against the Silicon Valley Bank scenario applied
   to current structures, and an eight-metric collateral eligibility framework
   is constructed. Operator regulation intensity and product equivalence are
   separate dimensions requiring separate measurement: Circle scored highest
-  on the CLII (0.92) yet experienced a 10 to 13 percent depeg during SVB,
-  while Tether scored lower (0.52) and held its peg. Contagion flows from
-  simple, liquid payment stablecoins to the complex products that hold them,
+  on the CLII (0.92) yet experienced a 10 to 16 percent depeg during SVB,
+  while Tether scored lower (0.52) and held its peg. Within the product set
+  contagion flows from simple, liquid payment stablecoins to the complex products that hold them,
   the reverse of the direction usually assumed in traditional finance, on
-  evidence from two production events (SVB, March 2023; the Circle pool
-  incident, March 2025). This package encodes the published composites,
-  weights, and tier cutoffs as data, ships a transparent per-metric
-  operationalization that reproduces the published rank ordering from stated
-  facts, and provides deterministic checks plus the Figure 1 generator.
+  evidence from one production event (SVB, March 2023). This package holds
+  the scoring rules and computes the composites, tiers, and ranks of the
+  eligibility table from facts that the paper states. It ships the depeg
+  readings with their rule and the exchange records behind them, keeps the
+  assessments of earlier versions for comparison, and provides an independent
+  check plus the Figure 1 generator.
 keywords:
   - stablecoin risk
   - tokenized Treasuries
@@ -49,5 +50,5 @@ license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 repository-code: "https://github.com/Research-Publications-and-Data/Seven-Dollars"
 url: "https://tokenization.systems"
-date-released: "2026-09-25"
-version: "1.0.1"
+date-released: "2026-12-25"
+version: "1.1.0"

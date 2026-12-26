@@ -1,0 +1,44 @@
+product,reading,fall_pct,price_usd,when_utc,venue,pair,quote_token_in_usd,day_volume_usd,file,basis
+USDC,M,12.235,0.877647,2023-03-11 08:00,CoinGecko,index,,,usdc_usd_bitstamp_2023-03-11.csv,"Lowest hourly price since 2018-10-25, the first of 30 days in a row at 100 million dollars. Bitstamp's dollar pair averaged 0.8434 in the hour from 07:00"
+USDC,P,10.994,0.890059,2023-03-11 07:00,all listed pairs,6 pairs,,45193020,pooled_hours.csv,Lowest volume-weighted average of all listed pairs together in one clock hour with 1 million dollars or more; the volume is that of the hour
+USDC,H,15.656,0.843442,2023-03-11 07:00,Bitstamp,USDC/USD,,17773259,usdc_usd_bitstamp_2023-03-11.csv,"Lowest volume-weighted average of one clock hour; the exchange gives one-minute candles, so the average weights (high + low + close) / 3 by volume"
+USDC,T,79.992,0.200080,2021-12-04 08:16,Binance,USDC/USDT,1.000402,346512958,usdc_usdt_binance_2021-12-04.csv,"Lowest single trade, in a minute that averaged 0.9929"
+USDC,M_three_years,0.900,0.991004,2023-04-26 20:00,CoinGecko,index,,,,"Lowest hourly price from 2023-04-01 to 2026-03-31, faults of the index left out; within the noise of the index"
+PYUSD,M,1.039,0.989606,2024-03-15 04:00,CoinGecko,index,,,pyusd_usd_kraken_2024-03-15.csv,"Lowest hourly price since 2023-10-06, the first of 30 days in a row at 100 million dollars. Kraken's dollar pair averaged 0.9995 in the hour from 05:00, within one cent, so the hour stands; a fall this small is within the noise of the index"
+PYUSD,P,0.048,0.999517,2024-06-27 06:00,all listed pairs,1 pair,,2708208,pooled_hours.csv,Lowest volume-weighted average of all listed pairs together in one clock hour with 1 million dollars or more; the volume is that of the hour; only one listed pair traded
+PYUSD,H,0.300,0.996999,2025-01-23 19:00,Kraken,PYUSD/USD,,1127372,pyusd_usd_kraken_2025-01-23.csv,"Lowest volume-weighted average of one clock hour; 59 dollars changed hands in that hour, on a day with 1.1 million"
+PYUSD,T,1.090,0.989100,2025-01-21 12:02,Kraken,PYUSD/USD,,6926131,pyusd_usd_kraken_2025-01-21.csv,Lowest single trade
+PYUSD,M_three_years,1.039,0.989606,2024-03-15 04:00,CoinGecko,index,,,,As M: the whole period lies in the last three years
+USDT,M,3.128,0.968723,2018-10-15 07:00,CoinGecko,index,,,usdt_usd_kraken_2018-10-15.csv,"Lowest hourly price since 2017-05-27, the first of 30 days in a row at 100 million dollars. Kraken's dollar pair averaged 0.9077 in the hour from 07:00"
+USDT,P,9.226,0.907741,2018-10-15 07:00,all listed pairs,1 pair,,2238585,pooled_hours.csv,Lowest volume-weighted average of all listed pairs together in one clock hour with 1 million dollars or more; the volume is that of the hour; only one listed pair traded
+USDT,H,9.226,0.907741,2018-10-15 07:00,Kraken,USDT/USD,,27854159,usdt_usd_kraken_2018-10-15.csv,Lowest volume-weighted average of one clock hour
+USDT,T,15.000,0.850000,2018-10-15 06:51,Kraken,USDT/USD,,27854159,usdt_usd_kraken_2018-10-15.csv,Lowest single trade
+USDT,M_three_years,0.918,0.990818,2024-04-13 20:00,CoinGecko,index,,,,"Lowest hourly price from 2023-04-01 to 2026-03-31, faults of the index left out; within the noise of the index"
+USDe,M,2.315,0.976852,2025-01-20 17:00,CoinGecko,index,,,,"Lowest hourly price since 2024-01-05, the first of 30 days in a row at 100 million dollars. Not confirmed and not contradicted: none of the listed pairs traded. DOUBTFUL: two dollar pools on Ethereum averaged 0.997 in that hour, and the index had PYUSD at 0.978 while Kraken had it at par. Without it the next hour is 1.056 percent (2024-06-11 02:00)"
+USDe,P,15.269,0.847308,2025-10-10 21:00,all listed pairs,5 pairs,,388041962,pooled_hours.csv,Lowest volume-weighted average of all listed pairs together in one clock hour with 1 million dollars or more; the volume is that of the hour
+USDe,H,15.421,0.845794,2025-10-10 21:00,Binance,USDe/USDC,0.999873,98247999,usde_usdc_binance_2025-10-10.csv,Lowest volume-weighted average of one clock hour
+USDe,T,37.328,0.626720,2025-10-10 21:46,Binance,USDe/USDC,0.999873,98247999,usde_usdc_binance_2025-10-10.csv,Lowest single trade
+USDe,M_three_years,2.315,0.976852,2025-01-20 17:00,CoinGecko,index,,,,As M: the whole period lies in the last three years
+USDS,M,2.604,0.973957,2024-10-26 10:00,CoinGecko,index,,,,"Lowest hourly price since 2024-10-26, the first of 30 days in a row at 100 million dollars. Not confirmed and not contradicted: none of the listed pairs traded. DOUBTFUL: CoinGecko shows a 24-hour volume of 4360 dollars for that hour, against 4.7 million the hour before. Without it the next hour is 2.540 percent (2024-11-17 22:00). The period is also late: CoinGecko records no market value before October 26, 2024, but the supply on Ethereum was 397 million on September 20, 2024, and on October 3, 2024 the index stood at 0.949 (5.109 percent)"
+USDS,P,,,,,,,,,None: its listed pairs never traded 1 million dollars in one hour
+USDS,H,,,,,,,,,Not read: no day on which one of its listed pairs traded 1 million dollars
+USDS,T,,,,,,,,,Not read: no day on which one of its listed pairs traded 1 million dollars
+USDS,M_three_years,2.604,0.973957,2024-10-26 10:00,CoinGecko,index,,,,As M: the whole period lies in the last three years
+USDG,M,0.904,0.990962,2025-02-21 19:00,CoinGecko,index,,,usdg_usd_kraken_2025-02-21.csv,"Lowest hourly price since 2025-02-19, the first of 30 days in a row at 100 million dollars. Kraken's dollar pair averaged 0.9994 in the hour from 18:00, within one cent, so the hour stands; a fall this small is within the noise of the index"
+USDG,P,0.485,0.995146,2025-10-10 21:00,all listed pairs,3 pairs,,4410055,pooled_hours.csv,Lowest volume-weighted average of all listed pairs together in one clock hour with 1 million dollars or more; the volume is that of the hour
+USDG,H,1.243,0.987567,2025-10-10 22:00,Kraken,USDG/USD,,8630634,usdg_usd_kraken_2025-10-10.csv,Lowest volume-weighted average of one clock hour
+USDG,T,10.000,0.900000,2025-10-10 21:45,Kraken,USDG/USD,,8630634,usdg_usd_kraken_2025-10-10.csv,Lowest single trade
+USDG,M_three_years,0.904,0.990962,2025-02-21 19:00,CoinGecko,index,,,,As M: the whole period lies in the last three years
+DAI,M,11.406,0.885938,2023-03-11 08:00,CoinGecko,index,,,dai_usd_kraken_2023-03-11.csv,"Lowest hourly price since 2020-01-24, the first of 30 days in a row at 100 million dollars. Kraken's dollar pair averaged 0.8817 in the hour from 07:00"
+DAI,P,11.619,0.883810,2023-03-11 07:00,all listed pairs,3 pairs,,1825341,pooled_hours.csv,Lowest volume-weighted average of all listed pairs together in one clock hour with 1 million dollars or more; the volume is that of the hour
+DAI,H,11.829,0.881714,2023-03-11 07:00,Kraken,DAI/USD,,14519847,dai_usd_kraken_2023-03-11.csv,Lowest volume-weighted average of one clock hour
+DAI,T,15.000,0.850000,2023-03-11 07:16,Kraken,DAI/USD,,14519847,dai_usd_kraken_2023-03-11.csv,Lowest single trade
+DAI,M_three_years,0.994,0.990055,2026-03-15 10:00,CoinGecko,index,,,,"Lowest hourly price from 2023-04-01 to 2026-03-31, faults of the index left out; within the noise of the index"
+USDC,earlier_versions,13,0.87,2023-03-11,centralized exchanges,,,,,Versions 1 to 7 gave 10.4 percent (decentralized exchanges) to 13 percent (centralized ones); 13 set the cell of Table 7a
+PYUSD,earlier_versions,0.03,0.9997,2025-10-15,decentralized exchanges,,,,,The only deviation that versions 1 to 7 gave for PYUSD (Section 6.7); it set the cell of Table 7a
+USDT,earlier_versions,42.7,0.572521,2015-03-02,CoinGecko,,,,,"Versions 1 to 7, which dated it to 2018. That day the token had a market value of 144046 dollars and a reported volume of 2 dollars"
+USDe,earlier_versions,0.75,0.9925,,not recorded,,,,,Versions 1 to 7. The day and the source of this reading were not recorded
+USDS,earlier_versions,,,,,,,,,None given; the cell of Table 7a had full marks
+USDG,earlier_versions,,,,,,,,,"None given; the cell of Table 7a had the midpoint, 0.50"
+DAI,earlier_versions,11,0.89,2023-03-11,hourly index price,,,,,"Only the cell of Table 7a, never the composite of Table 7"
+OUSG,no_peg,,,,,,,,,"A price that accrues has no peg to fall from: midpoint score 0.50 (composite 0.238 with a score of 0, 0.388 with a score of 1)"

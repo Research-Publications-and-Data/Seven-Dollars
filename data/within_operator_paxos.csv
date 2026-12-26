@@ -1,6 +1,6 @@
 product,field,value,unit,note
-BUSD,status,wind-down,,NYDFS mint-cease order, February 2023
-PYUSD,launch_supply,78,usd_million,launched August 2023
-PYUSD,supply_2026-03,3.9,usd_billion,approximately 31 months after launch
-PYUSD,collateral_eligibility,0.753,composite,Tier A
-USDG,collateral_eligibility,0.495,composite,Tier C
+BUSD,status,wind-down,,"NYDFS mint-cease order, February 2023"
+PYUSD,supply_2023-08-31,44.376,usd_million,"tokens issued on Ethereum at the first month-end after the launch of August 7, 2023 (totalSupply at block 18037987)"
+PYUSD,supply_2026-03,3.9,usd_billion,31 months after the first month-end
+PYUSD,collateral_eligibility,0.856,composite,Tier A
+USDG,collateral_eligibility,0.624,composite,Tier B (C on the worst single trade)
