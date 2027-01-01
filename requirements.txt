@@ -1,15 +1,15 @@
 # A3 Seven Dollars replication package: pinned verified-good stack.
 #
-# Python >= 3.10 required.
+# Python >= 3.10 for the check scripts. The figure needs Python >= 3.11, because numpy 2.4.3 does.
 #
-# verify.py uses only the Python standard library (csv, os, sys); it has no
-# third-party dependencies and needs nothing installed.
+# The check scripts use only the Python standard library and need nothing installed.
 #
 # figure1/A3_figure1_divergence_map.py regenerates Figure 1 and needs matplotlib,
 # numpy, and pillow. The figure is deterministic (no randomness, no timestamps, no
-# network); PNG bytes are reproducible with the pins below, though other library
-# versions are expected to reproduce the figure with only cosmetic differences
-# (anti-aliasing, font hinting, sub-pixel placement).
+# network). With the pins below and the font Liberation Serif the PNG comes out byte
+# for byte. Other library versions or another font are expected to reproduce the
+# figure with only cosmetic differences (letter shapes, anti-aliasing, sub-pixel
+# placement).
 matplotlib==3.10.8
 numpy==2.4.3
 pillow==12.1.1

@@ -4,12 +4,15 @@ SVB_2023-03,usdc_depeg_index,12.2,percent,"lowest hourly price of CoinGecko's in
 SVB_2023-03,usdc_depeg_exchange_hour,15.7,percent,"lowest clock-hour average on one exchange, Bitstamp USDC/USD, March 11, 07:00 UTC (reading H)"
 SVB_2023-03,usdc_reserve_at_svb,3.3,usd_billion,approximately 8 percent of total reserves
 SVB_2023-03,usdc_reserve_share,8,percent,share of total USDC reserves at SVB
+SVB_2023-03,usdc_reserve_2023-01-31,42.335734074,usd_billion,"reserve in Circle's report for January 31, 2023, signed on March 2, 2023, the last one before the run"
+SVB_2023-03,usdc_bank_cash_2023-01-31,8.700672117,usd_billion,"cash at banks outside the Circle Reserve Fund in the same report, one sum for all banks"
+SVB_2023-03,usdc_banks_named_2023-01-31,7,banks,"note 2 of the same report: Bank of New York Mellon, Citizens Trust Bank, Customers Bank, New York Community Bank (Flagstar), Signature Bank, Silicon Valley Bank, Silvergate Bank. No balance of any of them"
 SVB_2023-03,usdc_trough_price_index,0.88,usd,"lowest hourly price of CoinGecko's index, March 11, 08:00 UTC"
 SVB_2023-03,usdc_trough_price_cex,0.81,usd,"lowest trade, Bitstamp USDC/USD, 0.80526 on March 11, 07:14 UTC (0.8740 on Kraken)"
 SVB_2023-03,dai_trough_price_index,0.89,usd,"lowest hourly price of CoinGecko's index, the same hour as USDC; downstream via the PSM USDC holding"
 SVB_2023-03,dai_trough_price_cex,0.85,usd,"lowest trade, Kraken DAI/USD (reading T)"
-SVB_2023-03,psm_usdc_pre_event,2.1,usd_billion,PSM USDC balance pre-event
-SVB_2023-03,psm_usdc_in_crisis,4.1,usd_billion,PSM USDC balance during the crisis
+SVB_2023-03,psm_usdc_pre_event,1.98,usd_billion,"PSM USDC balance before SVB's announcement, March 8, 2023, 21:00 UTC (psm_exits.py)"
+SVB_2023-03,psm_usdc_in_crisis,4.21,usd_billion,"highest PSM USDC balance, March 13, 2023, 01:19 UTC (psm_exits.py)"
 Circle_pool_2025-03-27,buidl_pool_limited_availability,23,hours,Ondo activated an additional liquidity facility and reports that instant OUSG redemptions continued without disruption
 Bitfinex_2018-10-15,usdt_trough_price_index,0.97,usd,"lowest hourly price of CoinGecko's index, 07:00 UTC (reading M)"
 Bitfinex_2018-10-15,usdt_trough_price_cex,0.85,usd,"lowest trade, Kraken USDT/USD (reading T)"

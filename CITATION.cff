@@ -21,11 +21,10 @@ abstract: >-
   to current structures, and an eight-metric collateral eligibility framework
   is constructed. Operator regulation intensity and product equivalence are
   separate dimensions requiring separate measurement: Circle scored highest
-  on the CLII (0.92) yet experienced a 10 to 16 percent depeg during SVB,
-  while Tether scored lower (0.52) and held its peg. Within the product set
+  on the CLII (0.92) yet experienced a 10 to 16 percent depeg on hourly
+  measures during SVB, while Tether scored lower (0.52) and held its peg. Within the product set
   contagion flows from simple, liquid payment stablecoins to the complex products that hold them,
-  the reverse of the direction usually assumed in traditional finance, on
-  evidence from one production event (SVB, March 2023). This package holds
+  on evidence from one production event (SVB, March 2023). This package holds
   the scoring rules and computes the composites, tiers, and ranks of the
   eligibility table from facts that the paper states. It ships the depeg
   readings with their rule and the exchange records behind them, keeps the
@@ -50,5 +49,5 @@ license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 repository-code: "https://github.com/Research-Publications-and-Data/Seven-Dollars"
 url: "https://tokenization.systems"
-date-released: "2026-12-25"
-version: "1.1.0"
+date-released: "2027-01-01"
+version: "1.1.1"

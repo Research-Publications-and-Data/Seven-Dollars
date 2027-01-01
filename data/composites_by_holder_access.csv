@@ -1,0 +1,9 @@
+product,composite,tier_range,composite_sale_only,tier_range_sale_only,rank_sale_only,redeems_through
+USDC,0.926,A,0.743,A to B,1 to 3,the issuer
+PYUSD,0.856,A,0.710,A,1 to 3,the issuer
+USDT,0.806,A,0.698,B,1 to 3,the issuer
+USDe,0.646,B to C,0.576,C to D,5 to 6,the issuer
+USDS,0.628,B,0.628,B,4,a contract open to every address
+USDG,0.624,B to C,0.515,C to D,7,the issuer
+DAI,0.574,C,0.574,C,5 to 6,a contract open to every address
+OUSG,0.313,D,0.208,D,8,the issuer

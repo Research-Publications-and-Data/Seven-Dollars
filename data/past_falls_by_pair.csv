@@ -1,0 +1,10 @@
+higher_on_the_clii,lower_on_the_clii,clii,score_without_depeg,fall_pct,clii_puts_the_smaller_fall_first,score_puts_the_smaller_fall_first
+USDC,USDG,0.92 and 0.83,0.961 and 0.561,12.23 and 0.90,no,no
+USDC,PYUSD,0.92 and 0.83,0.961 and 0.834,12.23 and 1.04,no,no
+USDC,USDT,0.92 and 0.52,0.961 and 0.784,12.23 and 3.13,no,no
+USDC,DAI,0.92 and 0.15,0.961 and 0.543,12.23 and 11.41,no,no
+USDG,USDT,0.83 and 0.52,0.561 and 0.784,0.90 and 3.13,yes,no
+USDG,DAI,0.83 and 0.15,0.561 and 0.543,0.90 and 11.41,yes,yes
+PYUSD,USDT,0.83 and 0.52,0.834 and 0.784,1.04 and 3.13,yes,yes
+PYUSD,DAI,0.83 and 0.15,0.834 and 0.543,1.04 and 11.41,yes,yes
+USDT,DAI,0.52 and 0.15,0.784 and 0.543,3.13 and 11.41,yes,yes

@@ -14,9 +14,16 @@ USDe) have not been. One dashed link is the indirect DAI-OUSG shared-Ethereum
 link (Scenario C). Arrowheads are drawn OUTSIDE the destination markers
 (shrinkB > marker radius) so the on-plot direction is visible, not only the
 legend glyph.
+
+The coordinates are typed below, so the script reads the seven points back from
+the finished drawing and compares them with data/collateral_eligibility.csv and
+data/clii_scores.csv of the replication package. It stops with an error, and
+writes no picture, when one of them is not where the data put it.
 """
 
+import csv
 import os
+import sys
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -64,16 +71,16 @@ products = [
     ('OUSG',  0.61, 0.313, '#666666', 'left',    0.055,  0.00, 'filled'),
 ]
 
-coords = {}
+coords, marks = {}, {}
 for name, x, y, fill, lha, ldx, ldy, marker in products:
     key = name.rstrip('*')
     coords[key] = (x, y)
     if marker == 'open':
-        ax.scatter(x, y, s=500, facecolors='white', edgecolors='black',
-                   linewidths=1.8, zorder=5)
+        marks[key] = ax.scatter(x, y, s=500, facecolors='white', edgecolors='black',
+                                linewidths=1.8, zorder=5)
     else:
-        ax.scatter(x, y, s=500, c=fill, edgecolors='black',
-                   linewidths=1.8, zorder=5)
+        marks[key] = ax.scatter(x, y, s=500, c=fill, edgecolors='black',
+                                linewidths=1.8, zorder=5)
     ax.text(x + ldx, y + ldy, name, fontsize=10.5, fontweight='bold',
             ha=lha, va='center', color='black', zorder=7,
             bbox=dict(boxstyle='square,pad=0.2', facecolor='white',
@@ -106,11 +113,12 @@ link('USDC', 'USDe', 0.19, LIGHT)
 # direction reads cleanly.
 #
 # Both the dashed shaft and the solid head are sampled from the SAME quadratic
-# Bezier (the arc3 curve) in DISPLAY space, so they are tangent-continuous at the
-# join: the shaft ends exactly at the head's base, and the head points along the
-# curve's LOCAL tangent there (not the endpoint tangent), which is what a prior
-# fix got wrong and left a kink. Distance-based parameterisation via cumulative
-# arc length keeps the offsets (points) independent of the non-equal axis aspect.
+# Bezier (the arc3 curve) in DISPLAY space, so the head follows the curve from the
+# point where the shaft ends (not the endpoint tangent, which left a kink before).
+# The head is a straight arrow between two points of the curve, and matplotlib
+# shortens it by two points at each end, so in the picture the two stand about two
+# points and two degrees apart. Distance-based parameterisation via cumulative arc
+# length keeps the offsets (points) independent of the non-equal axis aspect.
 _P0 = np.array(coords['DAI'], float)
 _P1 = np.array(coords['OUSG'], float)
 _M = (_P0 + _P1) / 2.0
@@ -147,8 +155,8 @@ _shaft = np.array([_inv(_bez(t)) for t in np.linspace(_t_start, _t_base, 90)])
 ax.plot(_shaft[:, 0], _shaft[:, 1], color='#8B4513', linewidth=1.5, zorder=3,
         linestyle=(0, (5, 3)), solid_capstyle='round')
 
-# solid head: short straight arrow base->tip; the base is exactly where the shaft
-# ends and base->tip is the curve's local tangent, so the join is seamless
+# solid head: short straight arrow from the point where the shaft ends to a point
+# farther along the same curve
 ax.add_patch(FancyArrowPatch(tuple(_inv(_bez(_t_base))), tuple(_inv(_bez(_t_tip))),
              arrowstyle='-|>', color='#8B4513', linewidth=1.5, zorder=3,
              mutation_scale=20))
@@ -210,6 +218,27 @@ ax.text(0.935, 0.245, '* USDe CLII unscored', ha='right', **leg_kw)
 
 # ---------- layout ----------
 plt.subplots_adjust(left=0.11, right=0.96, top=0.86, bottom=0.13)
+
+# ---------- the points as drawn, against the data files ----------
+_data = next((d for d in (os.path.join(HERE, '..', 'data'), os.path.join(HERE, '..', 'replication', 'data'))
+              if os.path.isfile(os.path.join(d, 'collateral_eligibility.csv'))), None)
+if _data is None:
+    print('The data files are not beside this copy of the script, so the drawn points were not compared with them.')
+else:
+    def _rows(name):
+        with open(os.path.join(_data, name), newline='', encoding='utf-8') as f:
+            return list(csv.DictReader(f))
+
+    _y = {r['product']: float(r['composite']) for r in _rows('collateral_eligibility.csv') if r['in_primary_analysis'] == 'yes'}
+    _x = {r['product']: float(r['clii']) for r in _rows('clii_scores.csv')}
+    _x['PYUSD'] = _x['USDG']                 # the same operator, Paxos
+    _x['USDe'] = coords['USDe'][0]           # its operator has no CLII score, so its place on the x-axis is free
+    _drawn = {k: tuple(float(v) for v in m.get_offsets()[0]) for k, m in marks.items() if m.get_offset_transform() == ax.transData}
+    _wrong = [f'{k} is drawn at {_drawn.get(k)}, the data files have {(_x.get(k), _y[k])}' for k in sorted(set(_y) - {'USDS'})
+              if not (k in _drawn and k in _x and abs(_drawn[k][0] - _x[k]) < 1e-9 and abs(_drawn[k][1] - _y[k]) < 1e-9)]
+    if _wrong or len(_drawn) != len(_y) - 1:
+        sys.exit('Figure 1 check FAILED: ' + '; '.join(_wrong or [f'{len(_drawn)} points are drawn']))
+    print(f'Figure 1 check PASSED: {len(_drawn)} points drawn where the data files put them')
 
 # ---------- save high-res (repo exhibit) ----------
 hires_path = os.path.join(HERE, 'A3_figure1_divergence_map.png')

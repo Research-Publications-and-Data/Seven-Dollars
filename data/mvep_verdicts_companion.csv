@@ -1,0 +1,15 @@
+product,type,in_table_2,in_print_on_april_10_2026,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10
+USDC,payment stablecoin,yes,some,Fail,Partial,Partial,Partial,Partial,Ambiguous,Partial,Fail,Ambiguous,Partial
+USDT,payment stablecoin,yes,some,Fail,Fail,Partial,Partial,Fail,Fail,Fail,Fail,Partial,Partial
+USDG,payment stablecoin,yes,some,Fail,Partial,Partial,Partial,Ambiguous,Ambiguous,Partial,Fail,Fail,Partial
+DAI,crypto-collateralized stablecoin,yes,some,Fail,Not disclosed,Not disclosed,Partial,Fail,Fail,Partial,Fail,Fail,Partial
+OUSG,fund interest,yes,all ten,Fail,Not disclosed,Fail,Partial,Fail,Fail,Partial,Fail,Partial,Partial
+PYUSD,payment stablecoin,no,some,Fail,Partial,Partial,Partial,Fail,Ambiguous,Not graded,Fail,Partial,Partial
+RLUSD,payment stablecoin,no,none,Fail,Fail,Partial,Partial,Not graded,Fail,Fail,Fail,Partial,Partial
+USD1,payment stablecoin,no,none,Fail,Fail,Partial,Partial,Fail,Partial,Partial,Fail,Partial,Partial
+SoFiUSD,payment stablecoin,no,none,Fail,Partial,Partial,Partial,Fail,Fail,Partial,Fail,Partial,Partial
+BUIDL,fund interest,no,all ten,Fail,Partial,Not disclosed,Not disclosed,Fail,Fail,Not disclosed,Fail,Partial,Fail
+BENJI,fund interest,no,all ten,Fail,Partial,Not graded,Pass,Pass,Partial,Not graded,Fail,Partial,Partial
+USYC,fund interest,no,none,Fail,Not graded,Not graded,Not graded,Not graded,Not graded,Not graded,Fail,Partial,Partial
+USDY,secured note,no,all ten,Fail,Not disclosed,Not graded,Partial,Partial,Partial,Partial,Fail,Partial,Partial
+JPMD,deposit token,no,some,Fail,Not disclosed,Not disclosed,Partial,Partial,Fail,Not disclosed,Fail,Partial,Partial

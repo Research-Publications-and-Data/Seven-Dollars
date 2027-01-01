@@ -2,6 +2,41 @@
 
 All notable changes to this replication package. Versions match the `CITATION.cff` version field.
 
+## [1.1.1] (2027-01-01)
+
+No score, tier, rank or composite of Table 7 changes. Table 7e is new. This release goes with version 9 of the paper on SSRN (December 2026) and adds the checks that its text names.
+
+### Added
+
+- Table 7e and `data/composites_by_holder_access.csv`: the composites of a holder who can sell but cannot redeem with the issuer. USDC (0.743) and PYUSD (0.710) stay in Tier A, USDT falls to B (0.698), USDe (0.576) and USDG (0.515) fall to C. DAI and USDS keep their scores, because their swap is a contract that any address can call. Of 14 pairs four then stand against the CLII, DAI above USDG among them.
+- `eligibility_matrix.py`, Check 10: the two cells of USDG that rest on one missing fact, read together. With depth 0.50 and hours 1.00 it has 0.789, Tier A, and rank 3 to 4, too close to USDT to rank. They make 84 percent of its distance to PYUSD.
+- `eligibility_matrix.py`, Check 11, and `verify.py`, Check 7: the order of the operators on the CLII against the order of the products. Of 14 pairs 10 agree, one is too close to rank and three are turned round. Without PYUSD, whose operator score is borrowed, it is 7, 0 and 3 of 10.
+- `psm_exits.py` with `data/psm_events_2023.csv` and `data/psm_stock_2023.csv`: what the Peg Stability Module paid out from February 1 to April 29, 2023, the direction in which a holder of DAI leaves. 4,621.1 million USDC without a fee, at most 338.9 million in a day and 285.8 million in 60 minutes.
+- `binding_categories.py` with `data/mvep_verdicts_companion.csv`: the binding categories of Table 2 on seven products outside the table. By the grades that the companion paper computes since December 30, 2026 they fail in 9 of 18 verdicts, the other categories in 16 of 42 (exact test, p = 0.41). On the four products that had no grade in print before the table it is 5 of 9 against 10 of 24. On the five of the table it is 6 of 17 against 15 of 33. A cell without a grade stays out of the count.
+- `verify.py`, Check 9, and three rows of `data/stress_events.csv`: Circle's last reserve report before the bank run of March 2023 names seven banks and gives one sum for all of them. An equal split puts 2.9 percent of the reserve at Silicon Valley Bank, and 8 percent fits the report as well.
+- `joint_sensitivity.py` with `data/joint_sensitivity.csv`: every weight and each of the 23 class values moves at once, by up to 0.05. The three pairs against the CLII keep their direction and at least two stay 0.05 or more apart. USDC (0.863 to 0.956) and PYUSD (0.773 to 0.916) stay in Tier A, and USDT runs from 0.693 to 0.892. USDC keeps the highest composite and OUSG the lowest.
+- `eligibility_matrix.py`, Check 12, `verify.py`, Check 10, and `data/past_falls_by_pair.csv`: without its depeg metric the score puts the smaller past fall first in four of nine pairs, and the CLII in five. USDG and USDT make the difference.
+- `eligibility_matrix.py`, Check 3: the geographic marker alone gives the classes of all eleven products of the scorecard.
+
+### Changed
+
+- `eligibility_matrix.py`, Check 6: the twelve alternative readings and the equal weights are also read by the ranking limit of 0.05, each on its own order. Five of the twelve leave every rank of Table 7. DAI shares a rank in four, USDC in one, and PYUSD and USDT are ranked apart in two. `NOTES.md` says both.
+- `depeg_readings.py` prints readings H and P of USDe, and H of the other products, with 60 minutes from any start beside the clock hour. USDe falls 20.8 percent instead of 15.4 on H (0.585) and 19.2 instead of 15.3 on P (0.590), and would be in Tier C on both. No other tier changes on H. `data/exchange_minutes/` has the minutes of all five USDe pairs of October 10, 2025 for it.
+- The redemption score of DAI and USDS (0.50) names what supports it: the Peg Stability Module paid out 4.6 billion USDC (gross, 4.4 billion came in) from February 1 to April 29, 2023. The basis named the SVB days before, when the net flow ran the other way. The results for 0.25 (USDS 0.590, DAI 0.536) and 0.75 (0.665, 0.611) are printed.
+- `data/usde_staked_share.csv` has every day from February 18, 2024 to March 31, 2026 (773 instead of 200). The range of 14.0 to 77.7 percent stays. `usde_staked_share.py` and `NOTES.md` say that 1.2256 USDe for one sUSDe is the contract's own rate. The option `--rpc` prints that rate.
+- `NOTES.md`: the pooled price of USDe on October 10, 2025 comes from five pairs on two exchanges, Binance with 99.9 percent of the volume. The range of USDT's dollar pairs on May 13, 2021 is one of hourly averages. PYUSD's index hour is confirmed by a Kraken average of 0.9995. In the SVB run the lowest trade of USDC that reading T counts was 0.80526 dollars.
+- `CITATION.cff`: the 10 to 16 percent of USDC during SVB are hourly measures.
+- `CITATION.cff` no longer calls the direction of contagion the reverse of what traditional finance usually assumes. In standard models a loss runs from an asset to its holder, and that is the direction found here.
+- `README.md` and `requirements.txt` name the address of the A5 package, a virtual environment, and the font of Figure 1.
+
+### Fixed
+
+- Checks that passed on wrong data refuse it now: a pooled volume or dollar amount that does not fit the minutes, a price file of another product, exchange or day, a scoring hour of USDe or USDS in which a listed pair traded, missing swaps, a number that is not finite, a day's volume put together from two days or smaller than the hour in the file, a reading outside its period, a metric or a cell that stands twice, a staked share that does not fit its balances, a day that is missing from the staking file, minutes that stand twice or lie outside March 10 to 13, 2023, and CLII tiers that do not fit the restriction scores of USDC and USDT.
+- The script of Figure 1 reads the seven points back from its drawing. `verify.py` parses the list of coordinates, so a change of indentation raises no false alarm.
+- `data/stress_events.csv`: the module held 1.98 billion USDC before SVB's announcement and 4.21 billion at its peak, by its own swaps, and not 2.1 and 4.1. `psm_exits.py` checks both.
+- `reproduce.sh` also runs where the shell variable `CDPATH` is set.
+- `tests/test_wrong_data_is_refused.py` is new.
+
 ## [1.1.0] (2026-12-25)
 
 ### Corrected (December 24, 2026): the paper's own depeg data, and what hung on them
